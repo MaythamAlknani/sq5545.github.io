@@ -1,62 +1,193 @@
 <!doctype html>
 <html lang="de">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Portfolio von Maytham Alknani mit einer interaktiven Demo zur Verwaltung von IT-Störungen.">
-<title>Maytham Alknani | IT-Portfolio</title>
-<link rel="stylesheet" href="style.css">
-<script src="lageboard.js" defer></script>
-</head>
-<body>
-<section id="start" class="welcome" aria-labelledby="willkommen">
-  <div class="welcome-panel">
-    <div class="monogram" aria-hidden="true">MA</div>
-    <h1 id="willkommen">Willkommen auf der Website von <span>Maytham Alknani.</span></h1>
-    <p>Was möchten Sie sich ansehen?</p>
-    <nav class="choices" aria-label="Einstieg">
-      <a href="#projekt"><strong>Projekt ansehen</strong><small>Interaktive Demo zur Verwaltung von IT-Störungen</small></a>
-      <a href="#profil"><strong>Über mich</strong><small>Mein Interesse an praktischen IT-Lösungen</small></a>
-      <a href="https://github.com/sq5545"><strong>GitHub</strong><small>Profil und Quellcode</small></a>
-    </nav>
-  </div>
-</section>
-<header class="wrap bar">
-  <a class="brand" href="#start">Maytham Alknani</a>
-  <nav aria-label="Hauptnavigation"><a href="#start">Start</a><a href="#projekt">Projekt</a><a href="#profil">Über mich</a></nav>
-</header>
-<main class="wrap">
-<section id="projekt" class="page" aria-labelledby="projekttitel">
-  <p class="eyebrow">PORTFOLIOPROJEKT · IT-STÖRUNGSMANAGEMENT</p>
-  <h1 id="projekttitel">IT-Lageboard</h1>
-  <p class="lead">Störungen priorisieren, betroffene Dienste erkennen und die Bearbeitung verfolgen.</p>
-  <div class="dashboard">
-    <div class="dashboard-head"><div><h2>Störungsübersicht</h2><p>Interaktive Demo mit Beispieldaten. Änderungen werden in diesem Browser gespeichert.</p></div><button id="reset" type="button">Beispieldaten zurücksetzen</button></div>
-    <dl class="stats" aria-label="Kennzahlen">
-      <div><dt>Aktive Störungen</dt><dd id="active">–</dd></div>
-      <div><dt>Kritische aktive Störungen</dt><dd id="critical">–</dd></div>
-      <div><dt>Behobene Störungen</dt><dd id="resolved">–</dd></div>
-    </dl>
-    <div class="filters">
-      <label>Suche<input id="search" type="search" placeholder="Dienst, Titel oder Nummer"></label>
-      <label>Priorität<select id="priority"><option value="">Alle Prioritäten</option><option>Kritisch</option><option>Hoch</option><option>Mittel</option><option>Niedrig</option></select></label>
-      <label>Status<select id="status"><option value="">Alle Status</option><option>Offen</option><option>In Bearbeitung</option><option>Behoben</option></select></label>
-    </div>
-    <p id="count" aria-live="polite"></p>
-    <div class="table-wrap" tabindex="0" role="region" aria-label="Störungsliste">
-      <table><thead><tr><th scope="col">Störung</th><th scope="col">Dienst</th><th scope="col">Priorität</th><th scope="col">Status</th></tr></thead><tbody id="incidents"></tbody></table>
-    </div>
-    <noscript><p>Für die interaktive Demo muss JavaScript aktiviert sein.</p></noscript>
-  </div>
-  <a class="source" href="https://github.com/sq5545/sq5545.github.io">Quellcode auf GitHub ansehen</a>
-</section>
-<section id="profil" class="page" aria-labelledby="profiltitel">
-  <p class="eyebrow">ÜBER MICH</p>
-  <h1 id="profiltitel">Maytham Alknani</h1>
-  <p class="lead">Ich interessiere mich für IT-Support und dafür, wie Software technische Abläufe übersichtlicher machen kann. Mein IT-Lageboard zeigt, wie ein Team Störungen sichten, priorisieren und ihren Status verfolgen kann.</p>
-  <div class="profile-links"><a class="source" href="#projekt">Zum IT-Lageboard</a><a class="source" href="https://github.com/sq5545">Mein GitHub-Profil</a></div>
-</section>
-</main>
-<footer class="wrap bar"><span>Maytham Alknani · IT-Portfolio</span><a href="#start">Zur Startseite</a></footer>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Maytham Alknani aus Berlin entwickelt 60 mehrsprachige Browser-Tools und ein interaktives IT-Lageboard."
+    />
+    <title>Maytham Alknani | IT-Portfolio</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="lageboard.js" defer></script>
+  </head>
+  <body>
+    <section id="start" class="welcome" aria-labelledby="willkommen">
+      <div class="welcome-panel">
+        <div class="introbar">
+          <a class="wordmark" href="#profil"
+            ><i aria-hidden="true"></i> Maytham Alknani</a
+          >
+          <nav aria-label="Portfolio">
+            <a href="#profil">Über mich</a
+            ><a href="https://github.com/sq5545">GitHub ↗</a>
+          </nav>
+        </div>
+        <div class="feature">
+          <div>
+            <p class="role">Frontend-Entwicklung &amp; IT-Support</p>
+            <h1 id="willkommen">Werkzeuge für den Arbeitsalltag.</h1>
+            <p class="summary">
+              Ich bin Maytham aus Berlin. Ich entwickle Webanwendungen für
+              Aufgaben, die im Alltag immer wieder auftauchen. Zum Beispiel für
+              die Schichtplanung oder den Vergleich zweier Listen.
+            </p>
+            <a class="explore" href="lab/index.html?lang=de"
+              >Alle 60 Tools öffnen <span aria-hidden="true">→</span></a
+            >
+          </div>
+          <img src="lab/keys.svg" alt="" width="460" height="350" />
+        </div>
+        <nav class="choices" aria-label="Projekte ausprobieren">
+          <a href="#projekt"
+            ><strong>IT-Lageboard <span>↗</span></strong
+            ><small
+              >Störungen im Team einordnen und den Bearbeitungsstand
+              ändern.</small
+            ></a
+          >
+          <a href="lab/projects/gradient/index.html?lang=de"
+            ><strong>Farbverlauf <span>↗</span></strong
+            ><small
+              >Zwei Farben auswählen, den Winkel einstellen und das CSS
+              kopieren.</small
+            ></a
+          >
+          <a href="lab/projects/world-clock/index.html?lang=de"
+            ><strong>Weltzeit <span>↗</span></strong
+            ><small
+              >Einen Termin in Berlin, Bagdad und vier weiteren Städten
+              vergleichen.</small
+            ></a
+          >
+        </nav>
+        <div class="endlinks">
+          <a href="https://maytham-portfolio-v2.berlin-kiez-ick.workers.dev/"
+            >Weitere Arbeiten ↗</a
+          >
+          <nav aria-label="Sprache der Tools">
+            <a href="lab/index.html?lang=ar" dir="rtl" lang="ar"
+              >الأدوات بالعربية</a
+            ><a href="lab/index.html?lang=en" lang="en">Tools in English</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+    <header class="wrap bar">
+      <a class="brand" href="#start">Maytham Alknani</a>
+      <nav aria-label="Hauptnavigation">
+        <a href="#start">Start</a><a href="#projekt">Projekt</a
+        ><a href="#profil">Über mich</a>
+      </nav>
+    </header>
+    <main class="wrap">
+      <section id="projekt" class="page" aria-labelledby="projekttitel">
+        <p class="eyebrow">IT-Support</p>
+        <h1 id="projekttitel">IT-Lageboard</h1>
+        <p class="lead">
+          Störungen priorisieren, betroffene Dienste erkennen und die
+          Bearbeitung verfolgen.
+        </p>
+        <div class="dashboard">
+          <div class="dashboard-head">
+            <div>
+              <h2>Störungsübersicht</h2>
+              <p>
+                Interaktive Demo mit Beispieldaten. Änderungen werden in diesem
+                Browser gespeichert.
+              </p>
+            </div>
+            <button id="reset" type="button">Beispieldaten zurücksetzen</button>
+          </div>
+          <dl class="stats" aria-label="Kennzahlen">
+            <div>
+              <dt>Aktive Störungen</dt>
+              <dd id="active">–</dd>
+            </div>
+            <div>
+              <dt>Kritische aktive Störungen</dt>
+              <dd id="critical">–</dd>
+            </div>
+            <div>
+              <dt>Behobene Störungen</dt>
+              <dd id="resolved">–</dd>
+            </div>
+          </dl>
+          <div class="filters">
+            <label
+              >Suche<input
+                id="search"
+                type="search"
+                placeholder="Dienst, Titel oder Nummer"
+            /></label>
+            <label
+              >Priorität<select id="priority">
+                <option value="">Alle Prioritäten</option>
+                <option>Kritisch</option>
+                <option>Hoch</option>
+                <option>Mittel</option>
+                <option>Niedrig</option>
+              </select></label
+            >
+            <label
+              >Status<select id="status">
+                <option value="">Alle Status</option>
+                <option>Offen</option>
+                <option>In Bearbeitung</option>
+                <option>Behoben</option>
+              </select></label
+            >
+          </div>
+          <p id="count" aria-live="polite"></p>
+          <div
+            class="table-wrap"
+            tabindex="0"
+            role="region"
+            aria-label="Störungsliste"
+          >
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Störung</th>
+                  <th scope="col">Dienst</th>
+                  <th scope="col">Priorität</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody id="incidents"></tbody>
+            </table>
+          </div>
+          <noscript
+            ><p>
+              Für die interaktive Demo muss JavaScript aktiviert sein.
+            </p></noscript
+          >
+        </div>
+        <a class="source" href="https://github.com/sq5545/sq5545.github.io"
+          >Quellcode auf GitHub ansehen</a
+        >
+      </section>
+      <section id="profil" class="page" aria-labelledby="profiltitel">
+        <p class="eyebrow">Über mich</p>
+        <h1 id="profiltitel">Maytham Alknani</h1>
+        <p class="lead">
+          Im IT-Support frage ich zuerst, was jemand gerade erledigen wollte. So
+          entstehen meine Projekte. Das IT-Lageboard hilft dabei, dringende
+          Störungen zu erkennen. Meine Sammlung mit 60 kleinen Tools macht
+          alltägliche Aufgaben auf Deutsch, Englisch und Arabisch zugänglich.
+        </p>
+        <div class="profile-links">
+          <a class="source" href="lab/index.html?lang=de">Alle Tools</a
+          ><a class="source" href="#projekt">Zum IT-Lageboard</a
+          ><a class="source" href="https://github.com/sq5545"
+            >Mein GitHub-Profil</a
+          >
+        </div>
+      </section>
+    </main>
+    <footer class="wrap bar">
+      <span>Maytham Alknani · IT-Portfolio</span
+      ><a href="#start">Zur Startseite</a>
+    </footer>
+  </body>
 </html>

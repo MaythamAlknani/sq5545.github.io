@@ -1,0 +1,61 @@
+const paths = {
+  text: "M3 5h18M3 10h14M3 15h18M3 20h9",
+  list: "M9 6h12M9 12h10M9 18h12M3 6l1 1 2-3M3 12l1 1 2-3M3 18l1 1 2-3",
+  diff: "M7 3v18M17 3v18M3 8h8M13 16h8",
+  swap: "M3 8h17l-4-4M21 16H4l4 4",
+  bars: "M5 19v-7m7 7V4m7 15V8",
+  link: "M10 13a5 5 0 0 0 7 0l3-3a5 5 0 1 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 1 0 7 7l2-2",
+  wrap: "M3 5h18M3 11h14a4 4 0 1 1 0 8h-4l3-3m-3 3 3 3M3 17h5",
+  sort: "M4 5h15M4 10h10M4 15h5M17 13v8l-3-3m3 3 3-3",
+  code: "M7 7l-5 5 5 5m10-10 5 5-5 5M14 3l-4 18",
+  table: "M3 4h18v16H3zM3 9h18M3 15h18M10 9v11",
+  filter: "M2 4h20l-8 9v6l-4 2v-8z",
+  brackets: "M8 3H4v18h4m8-18h4v18h-4M9 12h6",
+  sliders: "M3 6h3m4 0h11m-18 6h11m4 0h3M3 18h4m4 0h10M6 4h4v4H6zM14 10h4v4h-4zM7 16h4v4H7z",
+  drop: "M12 2c-2 4-7 8-7 13a7 7 0 0 0 14 0c0-5-5-9-7-13zm-3 13q0 3 3 3",
+  palette: "M12 3a9 9 0 1 0 0 18c5 0-1-6 4-6q5 0 5-4c0-5-4-8-9-8zM7 11h.5M10 7h.5M15 7h.5M17 11h.5",
+  contrast: "M12 3a9 9 0 1 1 0 18 9 9 0 1 1 0-18v18M15 4v16m3-14v12",
+  sun: "M7 12a5 5 0 1 0 10 0 5 5 0 0 0-10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1m0-14-1 1M6 18l-1 1",
+  stack: "M3 3h13v13H3zM7 20h13V7",
+  frame: "M4 3v16h17M3 6h15v15M9 14l5-5m-4 0h4v4",
+  type: "M3 5h18M8 19h8M12 5v14M3 5v3m18-3v3",
+  resize: "M3 10V3h7M3 3l7 7m11 4v7h-7m7 0-7-7",
+  grid: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
+  print: "M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM16 11h2",
+  moon: "M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11z",
+  overlap: "M2 12a7 7 0 1 0 14 0 7 7 0 1 0-14 0m6 0a7 7 0 1 0 14 0 7 7 0 1 0-14 0",
+  calendar: "M3 5h18v16H3zM3 10h18M8 3v4M16 3v4M8 14h2m4 0h2m-8 3h2",
+  brief: "M3 7h18v13H3zM8 7V4h8v3M3 12q9 4 18 0M12 13v3",
+  timer: "M4 14a8 8 0 1 0 16 0 8 8 0 0 0-16 0M9 2h6m-3 4V2m0 12 3-4m3-2 2-2",
+  globe: "M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M3 12h18M12 3q-8 9 0 18 8-9 0-18",
+  clock: "M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M12 7v5l4 2",
+  repeat: "M3 12V9q0-3 3-3h14l-3-3m3 3-3 3M21 12v3q0 3-3 3H4l3-3m-3 3 3 3",
+  calc: "M5 2h14v20H5zM8 6h8v3H8zM8 13h1m3 0h.1m3 0h1m-8 4h1m3 0h.1m3 0h1",
+  trend: "M3 18l7-7 4 4 7-9m-6 0h6v6",
+  tag: "M3 3h9l10 10-9 9L3 12zM8 7a1 1 0 1 0 .1 0",
+  users: "M8 4a4 4 0 1 0 .1 0M2 20v-1a6 5 0 0 1 12 0v1M16 4a4 4 0 0 1 0 8m1 3q5 0 5 5",
+  scale: "M12 3v18m-5 0h10M3 6h18M6 6l-4 9q4 4 8 0L6 6m12 0-4 9q4 4 8 0z",
+  box: "M12 2l10 5v10l-10 5-10-5V7zM2 7l10 5 10-5M12 12v10M7 5l10 5",
+  layers: "M12 2 2 7l10 5 10-5zM2 12l10 5 10-5M2 17l10 5 10-5",
+  wave: "M2 10v4m4-8v12m4-15v18m4-13v8m4-10v12m4-8v4",
+  headphones: "M3 17v-6a9 9 0 1 1 18 0v6M3 13h5v8H5q-2 0-2-2zm18 0h-5v8h3q2 0 2-2z",
+  film: "M3 4h18v16H3zM7 4v16m10-16v16M3 9h4m-4 6h4m10-6h4m-4 6h4",
+  play: "M7 3v18l14-9z",
+  download: "M12 3v12l5-5m-5 5-5-5M3 16v5h18v-5",
+  drive: "M3 14l3-10h12l3 10v6H3zM3 14h18m-14 3h2m3 0h1",
+  search: "M3 10a7 7 0 1 0 14 0 7 7 0 1 0-14 0m12 5 6 6",
+  star: "M12 2l3 6.4 7 1-5 5 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5-5 7-1z",
+  copy: "M8 8h13v13H8zM4 16H3V3h13v1",
+  back: "M20 12H4l6-6m-6 6 6 6",
+  close: "M6 6l12 12M6 18 18 6",
+  github:
+    "M8 21v-3c-3 1-4-1-5-2m13 5v-3q0-1.6-1-2.5c5-.5 6-3 6-6a5 5 0 0 0-1.7-3.8 5 5 0 0 0-.3-3.5q-1.5-.2-4 1.5a15 15 0 0 0-6 0Q6.5 2 5 2.2a5 5 0 0 0-.3 3.5A5 5 0 0 0 3 9.5q0 5.2 6 6-1 .9-1 2.5",
+};
+function icon(name) {
+  const text = { arabic: "ض", digits: "١٢", binary: "01" }[name];
+  return text
+    ? '<b aria-hidden="true">' + text + "</b>"
+    : '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="' +
+        paths[name] +
+        '"/></svg>';
+}
