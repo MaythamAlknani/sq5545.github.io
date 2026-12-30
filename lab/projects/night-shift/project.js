@@ -20,7 +20,7 @@ const project = {
     check(a !== b);
     const m = ((b - a + 1440) % 1440) - c;
     check(m >= 0);
-    return duration(m) + "\n" + fmt(m / 60, 3) + " h";
+    return duration(m) + "\n" + fmt(m / 60, 3) + tr(" h| ساعة| Std.");
   },
   view: "",
 };

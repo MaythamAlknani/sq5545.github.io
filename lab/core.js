@@ -38,6 +38,25 @@ const clock = (m) =>
   pad(m % 60) +
   (m >= 1440 ? " (+" + Math.floor(m / 1440) + ")" : "");
 const duration = (mins) => {
+  if (lang === "ar") {
+    const seconds = Math.round(mins * 60);
+    const parts = [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60];
+    const units = ["hour", "minute", "second"];
+    return (
+      parts
+        .map((value, i) =>
+          value
+            ? new Intl.NumberFormat("ar-IQ-u-nu-arab", {
+                style: "unit",
+                unit: units[i],
+                unitDisplay: "long",
+              }).format(value)
+            : "",
+        )
+        .filter(Boolean)
+        .join(" و") || "٠ ثانية"
+    );
+  }
   const s = Math.round(mins * 60);
   return (
     [
